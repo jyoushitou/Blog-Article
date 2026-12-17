@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星图 · Starry Notes</title>
+  <meta name="description" content="Starry Notes 文章星图：把 126 篇文章铺成 2026 年的夜空，按月组成星座，悬停或点击星点进入文章。">
+  <meta name="theme-color" content="#060a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1124'/%3E%3Cpath d='M16 5c.6 6 4.9 10 10.5 10.6C20.9 16.2 16.6 20.2 16 26c-.6-5.8-4.9-9.8-10.5-10.4C11.1 15 15.4 11 16 5z' fill='%238bd3ff'/%3E%3C/svg%3E">
+  <script>
+    try {
+      var themeParam = new URLSearchParams(window.location.search).get('theme');
+      var savedTheme = localStorage.getItem('sn-theme');
+      if (themeParam === 'light' || themeParam === 'dark') {
+        document.documentElement.dataset.theme = themeParam;
+      } else if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/starmap.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="bg" aria-hidden="true">
+    <canvas id="stars"></canvas>
+  </div>
+
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+          <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+          <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+        </svg>
+        <span class="brand-name">Starry <em>Notes</em></span>
+        <span class="brand-by">By Jyoushitou</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="articles.html">文章</a>
+        <a class="is-active" href="starmap.html" aria-current="page">星图</a>
+        <a href="archive.html">归档</a>
+        <a href="tags.html">标签</a>
+        <a href="about.html">关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="打开搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>搜索</span>
+          <kbd data-search-kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+      <a href="index.html">首页</a>
+      <a href="articles.html">文章</a>
+      <a class="is-active" href="starmap.html" aria-current="page">星图</a>
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main" class="subpage">
+    <header class="page-head shell reveal">
+      <span class="page-word" aria-hidden="true">Star Map</span>
+      <div class="page-head-inner">
+        <p class="eyebrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+          Constellation Atlas
+        </p>
+        <h1>星图</h1>
+        <p class="page-desc">把 126 篇文章铺成 2026 年的一片夜空：每个月份是一组星座，每颗星是一篇日志。悬停或聚焦查看，点击星点进入正文。</p>
+        <div class="page-facts" aria-label="星图信息">
+          <span><b>126</b> 颗星</span>
+          <span class="fact-dot" aria-hidden="true"></span>
+          <span><b>9</b> 组月份星座</span>
+          <span class="fact-dot" aria-hidden="true"></span>
+          <span><b>21</b> 个标签</span>
+          <span class="fact-dot" aria-hidden="true"></span>
+          <span>最近更新 2026.12.17</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-body shell map-page" aria-label="星图与文章索引" data-starmap-page>
+      <div class="map-toolbar reveal">
+        <div class="map-filters" role="group" aria-label="按分类筛选星图">
+          <button class="map-chip is-active" type="button" data-map-filter="all" aria-pressed="true">全部 <span data-map-count="all">126</span></button>
+          <button class="map-chip" type="button" data-map-filter="tech" aria-pressed="false"><i class="map-dot map-dot--tech" aria-hidden="true"></i>技术 <span data-map-count="tech">37</span></button>
+          <button class="map-chip" type="button" data-map-filter="daily" aria-pressed="false"><i class="map-dot map-dot--daily" aria-hidden="true"></i>日常 <span data-map-count="daily">84</span></button>
+          <button class="map-chip" type="button" data-map-filter="essay" aria-pressed="false"><i class="map-dot map-dot--essay" aria-hidden="true"></i>随笔 <span data-map-count="essay">5</span></button>
+        </div>
+        <div class="map-tools">
+          <button class="map-tool" type="button" id="mapLinesToggle" aria-pressed="true">
+            <span class="map-tool-icon" aria-hidden="true"></span>
+            星座连线
+          </button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <section class="map-panel reveal" aria-labelledby="mapTitle">
+          <div class="map-panel-head">
+            <div>
+              <p class="map-kicker">Observation Log · 2026</p>
+              <h2 id="mapTitle">2026 年夜空</h2>
+            </div>
+            <p class="map-hint">悬停 / 聚焦星点查看<br>点击星点进入文章</p>
+          </div>
+          <div class="map-stage">
+            <svg id="starmapSvg" class="starmap-svg" viewBox="0 0 1200 800" role="group" aria-label="Starry Notes 2026 年文章星图：9 组月份星座与 126 颗文章星点"></svg>
+          </div>
+          <div class="map-panel-foot">
+            <div class="map-legend" aria-label="星图图例">
+              <span><i class="map-dot map-dot--tech" aria-hidden="true"></i>技术</span>
+              <span><i class="map-dot map-dot--daily" aria-hidden="true"></i>日常</span>
+              <span><i class="map-dot map-dot--essay" aria-hidden="true"></i>随笔</span>
+            </div>
+            <span class="map-count-note">当前显示 <b id="mapVisibleCount">126</b> 颗星</span>
+          </div>
+        </section>
+
+        <aside class="map-side reveal" aria-label="当前观测与读图说明">
+          <section class="card map-detail" id="mapDetail" aria-label="当前观测文章">
+            <p class="map-detail-kicker">Now Observing</p>
+            <div class="map-detail-meta">
+              <span id="mapDetailDate">2026.12.17</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span id="mapDetailCat">技术</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span id="mapDetailTime">约 1 分钟阅读</span>
+            </div>
+            <h2 class="map-detail-title"><a id="mapDetailTitle" href="article.html">20261217</a></h2>
+            <p class="map-detail-desc" id="mapDetailDesc">记录于 2026.12.17 的一篇日志。</p>
+            <div class="map-detail-tags" id="mapDetailTags">
+              <a class="tag-pill" href="articles.html?tag=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86">计算机组成原理</a>
+            </div>
+            <div class="map-detail-actions">
+              <a class="btn btn-primary" id="mapDetailLink" href="article.html">
+                阅读这颗星
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <span class="map-detail-note" id="mapDetailMonth">2026.12 星座</span>
+            </div>
+          </section>
+
+          <section class="card map-note">
+            <p class="eyebrow">How to Read</p>
+            <h2>读图指南</h2>
+            <ul class="dot-list">
+              <li>九组月份星座沿轨道排成 2026 年的夜空，一个月份是一组星座。</li>
+              <li>每颗星是一篇文章；星点越大，阅读时长越长。</li>
+              <li>颜色代表分类：技术 / 日常 / 随笔，可用顶部筛选切换。</li>
+              <li>悬停或键盘聚焦星点会更新“当前观测”；点击打开正文。</li>
+              <li>窄屏可展开下方“星图索引”，逐月定位文章。</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <noscript>
+        <p class="map-noscript">星图需要启用 JavaScript 才能绘制。你仍然可以前往 <a href="articles.html">文章列表</a> 或 <a href="archive.html">归档</a> 浏览全部文章。</p>
+      </noscript>
+
+      <section class="map-index reveal" aria-labelledby="mapIndexTitle">
+        <div class="map-index-head">
+          <div>
+            <p class="eyebrow">Constellation Index</p>
+            <h2 id="mapIndexTitle">星图索引</h2>
+            <p class="map-index-desc">按月份展开全部 126 颗星；也可以直接去 <a href="articles.html">文章列表</a> 或 <a href="archive.html">归档</a>。</p>
+          </div>
+          <button class="map-expand-all" type="button" id="mapExpandAll" aria-expanded="false">展开全部</button>
+        </div>
+        <div class="map-index-groups" id="mapIndexGroups"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+              <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+              <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+            </svg>
+            <span class="brand-name">Starry <em>Notes</em></span>
+          </a>
+          <p>把代码与日常，写成自己的星图。写给自己，也写给偶然路过的你。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>浏览</h4>
+            <a href="articles.html">文章</a>
+            <a href="starmap.html">星图</a>
+            <a href="archive.html">归档</a>
+            <a href="tags.html">标签</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于</h4>
+            <a href="about.html">关于我</a>
+            <a href="https://github.com/jyoushitou" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="feed.xml">RSS 订阅</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 jyoushitou · Starry Notes</span>
+        <span>Rust · C++ · Vue · 由好奇心驱动</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Starry Notes</div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <section class="search-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索文章标题、标签…" autocomplete="off" spellcheck="false" aria-label="搜索文章">
+        <kbd class="search-esc">ESC</kbd>
+      </div>
+      <div class="search-body">
+        <p class="search-label" id="searchLabel">最近文章</p>
+        <div id="searchResults"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/post-index.js"></script>
+  <script src="assets/main.js"></script>
+  <script src="assets/starmap.js"></script>
+</body>
+</html>

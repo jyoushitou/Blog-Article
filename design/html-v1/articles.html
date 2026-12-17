@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章 · Starry Notes</title>
+  <meta name="description" content="Starry Notes 的全部文章：技术笔记、日常复盘与月度总结，按日期从新到旧排列。">
+  <meta name="theme-color" content="#060a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1124'/%3E%3Cpath d='M16 5c.6 6 4.9 10 10.5 10.6C20.9 16.2 16.6 20.2 16 26c-.6-5.8-4.9-9.8-10.5-10.4C11.1 15 15.4 11 16 5z' fill='%238bd3ff'/%3E%3C/svg%3E">
+  <script>
+    try {
+      var themeParam = new URLSearchParams(window.location.search).get('theme');
+      var savedTheme = localStorage.getItem('sn-theme');
+      if (themeParam === 'light' || themeParam === 'dark') {
+        document.documentElement.dataset.theme = themeParam;
+      } else if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="bg" aria-hidden="true">
+    <canvas id="stars"></canvas>
+  </div>
+
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+          <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+          <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+        </svg>
+        <span class="brand-name">Starry <em>Notes</em></span>
+        <span class="brand-by">By Jyoushitou</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a class="is-active" href="articles.html" aria-current="page">文章</a>
+        <a href="starmap.html">星图</a>
+        <a href="archive.html">归档</a>
+        <a href="tags.html">标签</a>
+        <a href="about.html">关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="打开搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>搜索</span>
+          <kbd data-search-kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+      <a href="index.html">首页</a>
+      <a href="articles.html" aria-current="page">文章</a>
+      <a href="starmap.html">星图</a>
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main" class="subpage">
+    <header class="page-head shell reveal">
+      <span class="page-word" aria-hidden="true">Writings</span>
+      <div class="page-head-inner">
+        <p class="eyebrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+          All Writings
+        </p>
+        <h1>文章</h1>
+        <p class="page-desc">所有的技术笔记、日常复盘和偶尔的随笔都收在这里。按日期从新到旧排列，慢慢翻，不着急。</p>
+        <div class="page-facts" aria-label="文章统计">
+          <span><b>126</b> 篇文章</span>
+          <span class="fact-dot" aria-hidden="true"></span>
+          <span><b>21</b> 个标签</span>
+          <span class="fact-dot" aria-hidden="true"></span>
+          <span>最近更新 2026.12.17</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-body shell" aria-label="文章列表" data-article-index>
+      <div class="list-toolbar reveal">
+        <div class="filter-bar" role="group" aria-label="按分类筛选文章">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-chip" type="button" data-filter="tech" aria-pressed="false">技术</button>
+          <button class="filter-chip" type="button" data-filter="daily" aria-pressed="false">日常</button>
+          <button class="filter-chip" type="button" data-filter="essay" aria-pressed="false">随笔</button>
+          <button class="filter-tag" id="tagFilter" type="button" hidden></button>
+        </div>
+        <p class="toolbar-note" id="articleCount">按日期倒序 · 共 126 篇</p>
+      </div>
+
+      <div class="article-list" id="articleList" data-article-list>
+        <noscript>需要启用 JavaScript 才能浏览全部文章。</noscript>
+      </div>
+
+      <nav class="pagination" id="articlePagination" aria-label="文章分页"></nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+              <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+              <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+            </svg>
+            <span class="brand-name">Starry <em>Notes</em></span>
+          </a>
+          <p>把代码与日常，写成自己的星图。写给自己，也写给偶然路过的你。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>浏览</h4>
+            <a href="articles.html">文章</a>
+            <a href="starmap.html">星图</a>
+            <a href="archive.html">归档</a>
+            <a href="tags.html">标签</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于</h4>
+            <a href="about.html">关于我</a>
+            <a href="https://github.com/jyoushitou" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="feed.xml">RSS 订阅</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 jyoushitou · Starry Notes</span>
+        <span>Rust · C++ · Vue · 由好奇心驱动</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Starry Notes</div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <section class="search-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索文章标题、标签…" autocomplete="off" spellcheck="false" aria-label="搜索文章">
+        <kbd class="search-esc">ESC</kbd>
+      </div>
+      <div class="search-body">
+        <p class="search-label" id="searchLabel">最近文章</p>
+        <div id="searchResults"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/post-index.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

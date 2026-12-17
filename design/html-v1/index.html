@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starry Notes · jyoushitou 的博客</title>
+  <meta name="description" content="Starry Notes 是 jyoushitou 的个人博客，记录 C++、后端与系统方向的学习笔记，以及每天的复盘与日常。">
+  <meta name="theme-color" content="#060a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1124'/%3E%3Cpath d='M16 5c.6 6 4.9 10 10.5 10.6C20.9 16.2 16.6 20.2 16 26c-.6-5.8-4.9-9.8-10.5-10.4C11.1 15 15.4 11 16 5z' fill='%238bd3ff'/%3E%3C/svg%3E">
+  <script>
+    try {
+      var themeParam = new URLSearchParams(window.location.search).get('theme');
+      var savedTheme = localStorage.getItem('sn-theme');
+      if (themeParam === 'light' || themeParam === 'dark') {
+        document.documentElement.dataset.theme = themeParam;
+      } else if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="bg" aria-hidden="true">
+    <canvas id="stars"></canvas>
+  </div>
+
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+          <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+          <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+        </svg>
+        <span class="brand-name">Starry <em>Notes</em></span>
+        <span class="brand-by">By Jyoushitou</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a class="is-active" href="index.html" aria-current="page">首页</a>
+        <a href="articles.html">文章</a>
+        <a href="starmap.html">星图</a>
+        <a href="archive.html">归档</a>
+        <a href="tags.html">标签</a>
+        <a href="about.html">关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="打开搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>搜索</span>
+          <kbd data-search-kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="articles.html">文章</a>
+      <a href="starmap.html">星图</a>
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+          Personal Log · Since 2026
+        </p>
+        <h1 class="hero-title" id="hero-title">在代码与日常之间，<br>把每一天写成<span class="text-gradient">星图</span>。</h1>
+        <p class="hero-lead">我是 jyoushitou。这里收集学习路上的技术笔记、每天的复盘，以及那些不想忘记的普通夜晚。写给自己，也写给偶然路过的你。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="article.html">
+            阅读精选文章
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="articles.html">浏览全部文章</a>
+        </div>
+        <dl class="hero-stats">
+          <div>
+            <dt>文章</dt>
+            <dd>126</dd>
+          </div>
+          <div>
+            <dt>标签</dt>
+            <dd>21</dd>
+          </div>
+          <div>
+            <dt>最近更新</dt>
+            <dd class="stat-date">2026.12.17</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit orbit--one" aria-hidden="true"></div>
+        <div class="orbit orbit--two" aria-hidden="true"></div>
+        <div class="star-wrap">
+          <span class="star-chip"><i></i>Now Recording</span>
+          <aside class="star-card" aria-label="观测日志卡片">
+            <div class="star-card-top">
+              <span>Observation Log</span>
+              <span>Dec · 2026</span>
+            </div>
+            <div class="star-map">
+              <svg viewBox="0 0 380 270" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="map-glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#8bd3ff" stop-opacity=".32"/>
+                    <stop offset="1" stop-color="#8bd3ff" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="map-line" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#9ce2ff"/>
+                    <stop offset="1" stop-color="#c4b5fd"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="190" cy="136" r="118" stroke="rgba(160,190,240,.13)" stroke-dasharray="2 7"/>
+                <circle cx="190" cy="136" r="84" stroke="rgba(160,190,240,.08)"/>
+                <path d="M190 8v256M72 136h236" stroke="rgba(160,190,240,.07)"/>
+                <path d="M190 10v8M190 254v8M64 136h8M308 136h8" stroke="rgba(160,190,240,.25)"/>
+                <circle cx="208" cy="128" r="74" fill="url(#map-glow)"/>
+                <path d="M306 86 266 112 224 138 180 154 148 118 100 134 116 180 180 154" stroke="url(#map-line)" stroke-width="1.2" stroke-linejoin="round" opacity=".85"/>
+                <g fill="#e6f2ff">
+                  <circle cx="306" cy="86" r="2.2"/>
+                  <circle cx="266" cy="112" r="1.8"/>
+                  <circle cx="180" cy="154" r="1.8"/>
+                  <circle cx="148" cy="118" r="2.4"/>
+                  <circle cx="100" cy="134" r="1.6"/>
+                  <circle cx="116" cy="180" r="2.2"/>
+                </g>
+                <g fill="#dcecff">
+                  <circle cx="54" cy="64" r="1" opacity=".55"/>
+                  <circle cx="332" cy="170" r="1.1" opacity=".5"/>
+                  <circle cx="286" cy="210" r="1.3" opacity=".55"/>
+                  <circle cx="70" cy="214" r="1" opacity=".45"/>
+                  <circle cx="220" cy="42" r="1.2" opacity=".6"/>
+                  <circle cx="350" cy="48" r=".8" opacity=".45"/>
+                  <circle cx="40" cy="156" r=".8" opacity=".4"/>
+                  <circle cx="190" cy="226" r="1" opacity=".5"/>
+                </g>
+                <circle cx="224" cy="138" r="11" stroke="rgba(139,211,255,.5)" stroke-dasharray="2 3"/>
+                <circle class="map-star-pulse" cx="224" cy="138" r="2.9" fill="#eaf7ff"/>
+                <g font-family="'Cascadia Code', Consolas, monospace" font-size="7" letter-spacing="1.2" fill="#7f95bb">
+                  <text x="316" y="82">α</text>
+                  <text x="272" y="104">β</text>
+                  <text x="243" y="132">JY-01</text>
+                  <text x="128" y="104">γ</text>
+                  <text x="16" y="258">RA 12h 45m</text>
+                  <text x="364" y="258" text-anchor="end">DEC +21°</text>
+                </g>
+              </svg>
+            </div>
+            <div class="star-card-foot">
+              <span class="moon" aria-hidden="true"></span>
+              <div>
+                <p class="star-foot-title">今夜也在记录</p>
+                <p class="star-foot-sub">Dec 17 · 周四 · 记录中</p>
+              </div>
+              <a class="round-link" href="starmap.html" aria-label="打开星图" title="打开星图">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell page-grid">
+      <section class="articles" id="articles" aria-labelledby="articles-title">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+              Latest Writings
+            </p>
+            <h2 class="section-title" id="articles-title">最近文章</h2>
+          </div>
+          <p class="section-note">技术笔记、日常复盘，和那些还没想明白的事。</p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="按分类筛选文章">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-chip" type="button" data-filter="tech" aria-pressed="false">技术</button>
+          <button class="filter-chip" type="button" data-filter="daily" aria-pressed="false">日常</button>
+          <button class="filter-chip" type="button" data-filter="essay" aria-pressed="false">随笔</button>
+        </div>
+
+        <article class="featured reveal" data-cat="tech">
+          <div class="featured-cover">
+            <div class="cover-art">
+              <svg viewBox="0 0 680 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vue 前端、RPCGateway 与 Blog.rs 之间的请求链路示意">
+                <defs>
+                  <linearGradient id="ch-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0a1936"/>
+                    <stop offset=".52" stop-color="#0f1735"/>
+                    <stop offset="1" stop-color="#1c1440"/>
+                  </linearGradient>
+                  <radialGradient id="ch-glow-a" cx=".8" cy=".15" r=".75">
+                    <stop offset="0" stop-color="#7b6bff" stop-opacity=".55"/>
+                    <stop offset=".65" stop-color="#4b5bff" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="ch-glow-b" cx=".05" cy=".95" r=".7">
+                    <stop offset="0" stop-color="#2bb7ff" stop-opacity=".35"/>
+                    <stop offset=".7" stop-color="#2bb7ff" stop-opacity="0"/>
+                  </radialGradient>
+                  <pattern id="ch-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+                    <circle cx="1" cy="1" r="1" fill="#bcd4ff" opacity=".18"/>
+                  </pattern>
+                  <linearGradient id="ch-line" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#7dd3fc"/>
+                    <stop offset="1" stop-color="#b69cff"/>
+                  </linearGradient>
+                </defs>
+                <rect width="680" height="520" fill="url(#ch-bg)"/>
+                <rect width="680" height="520" fill="url(#ch-dots)" opacity=".55"/>
+                <rect width="680" height="520" fill="url(#ch-glow-a)"/>
+                <rect width="680" height="520" fill="url(#ch-glow-b)"/>
+                <g fill="none" stroke="rgba(160,190,255,.14)">
+                  <circle cx="560" cy="96" r="132" stroke-dasharray="2 7"/>
+                  <circle cx="560" cy="96" r="86"/>
+                  <path d="M110 470h130M110 480h70" stroke="rgba(160,190,255,.2)"/>
+                </g>
+                <g fill="#dbe9ff">
+                  <circle cx="92" cy="88" r="1.4" opacity=".7"/>
+                  <circle cx="178" cy="46" r="1" opacity=".5"/>
+                  <circle cx="332" cy="62" r="1.6" opacity=".8"/>
+                  <circle cx="612" cy="300" r="1.2" opacity=".6"/>
+                  <circle cx="72" cy="300" r="1" opacity=".45"/>
+                  <circle cx="402" cy="430" r="1.4" opacity=".5"/>
+                  <circle cx="640" cy="452" r="1.1" opacity=".6"/>
+                  <circle cx="508" cy="238" r="1" opacity=".5"/>
+                </g>
+                <g transform="translate(340 260) scale(0.8) translate(-340 -260)">
+                <g fill="none" stroke-linecap="round">
+                  <path d="M230 395H244Q252 395 252 387V259Q252 251 260 251H268" stroke="rgba(139,211,255,.3)" stroke-width="1.4"/>
+                  <path class="flow-dash" d="M230 395H244Q252 395 252 387V259Q252 251 260 251H268" stroke="url(#ch-line)" stroke-width="1.6" stroke-dasharray="3 9"/>
+                  <path d="M436 251H446Q454 251 454 243V135Q454 127 462 127H470" stroke="rgba(183,156,255,.3)" stroke-width="1.4"/>
+                  <path class="flow-dash flow-dash--violet" d="M436 251H446Q454 251 454 243V135Q454 127 462 127H470" stroke="#c2adff" stroke-width="1.6" stroke-dasharray="3 9"/>
+                </g>
+                <g>
+                  <rect x="52" y="354" width="178" height="82" rx="16" fill="#0b1530" stroke="rgba(139,205,255,.3)"/>
+                  <text x="68" y="376" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="2" fill="#7f95bb">01 / CLIENT</text>
+                  <text x="68" y="400" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#f0f5ff">Vue 前端</text>
+                  <text x="68" y="420" font-family="'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8fd3ff">fetch('/api/articles')</text>
+                </g>
+                <g>
+                  <rect x="270" y="210" width="166" height="82" rx="16" fill="#0b1530" stroke="rgba(170,160,255,.35)"/>
+                  <text x="286" y="232" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="2" fill="#7f95bb">02 / GATEWAY</text>
+                  <text x="286" y="256" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#f0f5ff">RPCGateway</text>
+                  <text x="286" y="276" font-family="'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#c2adff">HTTP :8080 · C++</text>
+                </g>
+                <g>
+                  <rect x="472" y="86" width="156" height="82" rx="16" fill="#0b1530" stroke="rgba(190,170,255,.4)"/>
+                  <text x="488" y="108" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="2" fill="#7f95bb">03 / SERVICE</text>
+                  <text x="488" y="132" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#f0f5ff">Blog.rs</text>
+                  <text x="488" y="152" font-family="'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#c2adff">TCP :60919 · Rust</text>
+                </g>
+                <g font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#8ea5cc">
+                  <text x="244" y="326" text-anchor="end">HTTP :8080</text>
+                  <text x="442" y="190" text-anchor="middle" transform="rotate(-90 442 190)">TCP :60919</text>
+                </g>
+                <text x="628" y="492" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="1.6" fill="#7f95bb" text-anchor="end">VUE → GATEWAY → BLOG.RS</text>
+                </g>
+              </svg>
+            </div>
+            <span class="cover-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+              精选文章
+            </span>
+          </div>
+          <div class="featured-body">
+            <div class="post-meta">
+              <span class="post-cat">技术</span>
+              <span class="dot" aria-hidden="true"></span>
+              <time datetime="2026-08-28">2026.08.28</time>
+              <span class="dot" aria-hidden="true"></span>
+              <span>12 分钟</span>
+            </div>
+            <h3 class="featured-title"><a href="article.html">博客链路</a></h3>
+            <p class="featured-desc">从浏览器里的一个 fetch，到 Rust 服务返回 JSON。把 Vue → RPCGateway → Blog.rs 的完整调用链，一层一层摊开来看。</p>
+            <div class="featured-foot">
+              <span class="reading-time">READ · 12 MIN</span>
+              <span class="text-link">
+                阅读全文
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <div class="post-grid">
+          <article class="post-card reveal" data-cat="tech" style="--delay: 120ms">
+            <a class="post-cover" href="article.html" tabindex="-1" aria-hidden="true">
+              <div class="cover-art">
+                <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="pbo-bg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#151137"/>
+                      <stop offset="1" stop-color="#0a1026"/>
+                    </linearGradient>
+                    <radialGradient id="pbo-glow" cx=".85" cy=".15" r=".8">
+                      <stop offset="0" stop-color="#a78bfa" stop-opacity=".35"/>
+                      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+                    </radialGradient>
+                    <pattern id="pbo-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r=".9" fill="#bfd0ff" opacity=".14"/>
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="225" fill="url(#pbo-bg)"/>
+                  <rect width="400" height="225" fill="url(#pbo-dots)"/>
+                  <rect width="400" height="225" fill="url(#pbo-glow)"/>
+                  <text x="312" y="182" font-family="Georgia, serif" font-size="160" fill="none" stroke="rgba(170,190,255,.13)" text-anchor="middle">}</text>
+                  <g font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#c9d5ee">
+                    <text x="24" y="30" font-size="8" letter-spacing="2" fill="#8198c2">WIRE FORMAT / PROTO3</text>
+                    <text x="24" y="58" fill="#93a8cc">message Article {</text>
+                    <text x="38" y="82"><tspan fill="#9be3a8">string</tspan> slug = <tspan fill="#ffd08a">1</tspan>;</text>
+                    <text x="38" y="104"><tspan fill="#9be3a8">repeated</tspan> <tspan fill="#9be3a8">string</tspan> tags = <tspan fill="#ffd08a">2</tspan>;</text>
+                    <text x="38" y="126"><tspan fill="#9be3a8">int32</tspan> views = <tspan fill="#ffd08a">3</tspan>;</text>
+                    <text x="24" y="150" fill="#93a8cc">}</text>
+                  </g>
+                  <path d="M24 176h150" stroke="rgba(160,185,240,.18)"/>
+                  <text x="24" y="196" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="1.4" fill="#7f95bb">SCALAR · ENUM · ONEOF</text>
+                </svg>
+              </div>
+            </a>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-cat">Proto</span>
+                <span class="dot" aria-hidden="true"></span>
+              <time datetime="2026-10-27">2026.10.27</time>
+              </div>
+              <h3 class="post-title"><a href="article.html">Protobuf 类型映射</a></h3>
+              <p class="post-desc">Protobuf 标量类型在 C++、Java、Python、Go、Rust 等语言中的映射表。</p>
+              <div class="post-foot">
+                <span>Proto / 笔记</span>
+                <span class="post-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card reveal" data-cat="tech" style="--delay: 60ms">
+            <a class="post-cover" href="article.html" tabindex="-1" aria-hidden="true">
+              <div class="cover-art">
+                <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="usg-bg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#0a1628"/>
+                      <stop offset="1" stop-color="#18113a"/>
+                    </linearGradient>
+                    <linearGradient id="usg-grad" x1="0" y1="0" x2="1" y2=".4">
+                      <stop stop-color="#8fd8ff"/>
+                      <stop offset=".6" stop-color="#c4b5fd"/>
+                      <stop offset="1" stop-color="#ffd6a0"/>
+                    </linearGradient>
+                    <radialGradient id="usg-glow" cx=".15" cy=".1" r=".8">
+                      <stop offset="0" stop-color="#4f8dff" stop-opacity=".28"/>
+                      <stop offset="1" stop-color="#4f8dff" stop-opacity="0"/>
+                    </radialGradient>
+                    <pattern id="usg-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r=".9" fill="#bfd0ff" opacity=".14"/>
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="225" fill="url(#usg-bg)"/>
+                  <rect width="400" height="225" fill="url(#usg-dots)"/>
+                  <rect width="400" height="225" fill="url(#usg-glow)"/>
+                  <text x="16" y="142" font-family="'Cascadia Code', Consolas, monospace" font-size="104" fill="none" stroke="rgba(160,190,255,.16)" letter-spacing="-4">std::</text>
+                  <text x="24" y="128" font-family="'Cascadia Code', Consolas, monospace" font-size="56" font-weight="700" fill="url(#usg-grad)">using</text>
+                  <rect x="24" y="144" width="164" height="1" fill="rgba(160,190,255,.25)"/>
+                  <text x="24" y="164" font-family="'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#9db2d8">using Clock = std::chrono::steady_clock;</text>
+                  <text x="24" y="182" font-family="'Cascadia Code', Consolas, monospace" font-size="9.5" fill="rgba(157,178,216,.5)">using namespace std; // 慎用</text>
+                  <text x="24" y="30" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="2" fill="#8198c2">ALIAS / SCOPE</text>
+                </svg>
+              </div>
+            </a>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-cat">C++</span>
+                <span class="dot" aria-hidden="true"></span>
+                <time datetime="2026-10-17">2026.10.17</time>
+              </div>
+              <h3 class="post-title"><a href="article.html">C++ using 的几种用法</a></h3>
+              <p class="post-desc">using 声明、类型别名和 using namespace，各自用在哪里、边界又在哪里。</p>
+              <div class="post-foot">
+                <span>C++ / 语法</span>
+                <span class="post-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card reveal" data-cat="tech" style="--delay: 60ms">
+            <a class="post-cover" href="article.html" tabindex="-1" aria-hidden="true">
+              <div class="cover-art">
+                <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="thr-bg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#071b26"/>
+                      <stop offset=".55" stop-color="#0b1730"/>
+                      <stop offset="1" stop-color="#151539"/>
+                    </linearGradient>
+                    <radialGradient id="thr-glow" cx=".2" cy=".1" r=".8">
+                      <stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/>
+                      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+                    </radialGradient>
+                    <pattern id="thr-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r=".9" fill="#bfe3ff" opacity=".16"/>
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="225" fill="url(#thr-bg)"/>
+                  <rect width="400" height="225" fill="url(#thr-dots)"/>
+                  <rect width="400" height="225" fill="url(#thr-glow)"/>
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M-10 70C60 30 120 108 200 68S330 30 410 70" stroke="#7dd3fc" stroke-width="1.4" opacity=".75"/>
+                    <path d="M-10 96C60 56 120 134 200 94S330 56 410 96" stroke="#a5b4fc" stroke-width="1.4" opacity=".6"/>
+                    <path d="M-10 122C60 82 120 160 200 120S330 82 410 122" stroke="#7dd3fc" stroke-width="1.4" opacity=".4"/>
+                    <path d="M-10 148C60 108 120 186 200 146S330 108 410 148" stroke="#c4b5fd" stroke-width="1.4" opacity=".28"/>
+                  </g>
+                  <g fill="#d7f4ff">
+                    <circle cx="200" cy="68" r="3"/>
+                    <circle cx="200" cy="94" r="2.4"/>
+                    <circle cx="200" cy="120" r="2"/>
+                    <circle cx="200" cy="146" r="1.6"/>
+                  </g>
+                  <g font-family="'Cascadia Code', Consolas, monospace">
+                    <text x="22" y="34" font-size="8" letter-spacing="2" fill="#7f9abf">CONCURRENCY / C++</text>
+                    <text x="22" y="194" font-size="30" fill="#e8f3ff" letter-spacing="-.5">std::thread</text>
+                    <text x="22" y="212" font-size="8" fill="#8aa3c6">// 创建 · 同步 · 生命周期</text>
+                  </g>
+                </svg>
+              </div>
+            </a>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-cat">C++</span>
+                <span class="dot" aria-hidden="true"></span>
+                <time datetime="2026-10-14">2026.10.14</time>
+              </div>
+              <h3 class="post-title"><a href="article.html">C++ 线程库</a></h3>
+              <p class="post-desc">从 std::thread 到 std::jthread，把线程的创建、同步和生命周期重新过一遍。</p>
+              <div class="post-foot">
+                <span>C++ / 多线程</span>
+                <span class="post-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card reveal" data-cat="daily" style="--delay: 120ms">
+            <a class="post-cover" href="article.html" tabindex="-1" aria-hidden="true">
+              <div class="cover-art">
+                <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="day-bg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#181735"/>
+                      <stop offset=".5" stop-color="#2a1d3d"/>
+                      <stop offset="1" stop-color="#0b1324"/>
+                    </linearGradient>
+                    <radialGradient id="day-glow" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#ffd9a0" stop-opacity=".35"/>
+                      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="225" fill="url(#day-bg)"/>
+                  <g fill="#e8eeff">
+                    <circle cx="56" cy="46" r="1.2" opacity=".7"/>
+                    <circle cx="96" cy="92" r=".9" opacity=".5"/>
+                    <circle cx="146" cy="38" r="1" opacity=".6"/>
+                    <circle cx="210" cy="76" r="1.3" opacity=".55"/>
+                    <circle cx="248" cy="30" r=".8" opacity=".5"/>
+                    <circle cx="366" cy="96" r="1.1" opacity=".6"/>
+                    <circle cx="30" cy="118" r=".8" opacity=".4"/>
+                    <circle cx="382" cy="34" r=".9" opacity=".5"/>
+                  </g>
+                  <circle cx="312" cy="62" r="62" fill="url(#day-glow)"/>
+                  <circle cx="312" cy="62" r="22" fill="#ffe9c3"/>
+                  <circle cx="322" cy="55" r="19" fill="#1b1736"/>
+                  <path d="M210 84c26-10 50-10 74 0" stroke="rgba(255,235,210,.18)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  <path d="M0 190 70 160 120 178 180 140 240 172 300 150 360 170 400 150V225H0Z" fill="#070e1a" opacity=".9"/>
+                  <path d="M0 205 90 185 170 198 260 178 330 192 400 176V225H0Z" fill="#050a14"/>
+                  <text x="24" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="2" fill="#b7a5c9">DAILY / 10.12</text>
+                  <text x="22" y="142" font-family="'Cascadia Code', Consolas, monospace" font-size="46" fill="rgba(255,255,255,.1)">23:47</text>
+                </svg>
+              </div>
+            </a>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-cat">日常</span>
+                <span class="dot" aria-hidden="true"></span>
+                <time datetime="2026-10-12">2026.10.12</time>
+              </div>
+              <h3 class="post-title"><a href="article.html">又熬了一天</a></h3>
+              <p class="post-desc">普普通通的一天：写代码、吃饭、抬头看了看月亮，然后把今天记下来。</p>
+              <div class="post-foot">
+                <span>日常 / 生活</span>
+                <span class="post-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card reveal" data-cat="essay" style="--delay: 60ms">
+            <a class="post-cover" href="article.html" tabindex="-1" aria-hidden="true">
+              <div class="cover-art">
+                <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sum-bg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#201633"/>
+                      <stop offset="1" stop-color="#0c1226"/>
+                    </linearGradient>
+                    <linearGradient id="sum-grad" x1="0" y1="0" x2="1" y2=".5">
+                      <stop stop-color="#ffd6a0"/>
+                      <stop offset="1" stop-color="#c4b5fd"/>
+                    </linearGradient>
+                    <radialGradient id="sum-glow" cx=".1" cy=".1" r=".8">
+                      <stop offset="0" stop-color="#ffb86b" stop-opacity=".22"/>
+                      <stop offset="1" stop-color="#ffb86b" stop-opacity="0"/>
+                    </radialGradient>
+                    <pattern id="sum-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r=".9" fill="#ffe2bd" opacity=".14"/>
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="225" fill="url(#sum-bg)"/>
+                  <rect width="400" height="225" fill="url(#sum-dots)"/>
+                  <rect width="400" height="225" fill="url(#sum-glow)"/>
+                  <g transform="rotate(-7 320 120)">
+                    <rect x="286" y="62" width="76" height="102" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(200,210,255,.22)"/>
+                    <path d="M302 86h44M302 100h44M302 114h30" stroke="rgba(200,210,255,.22)"/>
+                  </g>
+                  <g transform="rotate(6 320 120)">
+                    <rect x="272" y="54" width="76" height="102" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(200,210,255,.16)"/>
+                  </g>
+                  <text x="24" y="30" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="2" fill="#b9a7c9">MONTHLY INDEX</text>
+                  <text x="24" y="98" font-family="Georgia, 'Songti SC', serif" font-size="56" fill="url(#sum-grad)" letter-spacing="-2">202608</text>
+                  <text x="26" y="122" font-family="'Cascadia Code', Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#9aadd0">ARTICLES · 30 ENTRIES</text>
+                  <path d="M24 144h150" stroke="rgba(160,180,230,.2)"/>
+                  <g fill="#ffd6a0">
+                    <circle cx="30" cy="164" r="1.4" opacity=".7"/>
+                    <circle cx="44" cy="164" r="1" opacity=".45"/>
+                    <circle cx="56" cy="164" r="1.2" opacity=".6"/>
+                  </g>
+                  <text x="70" y="168" font-family="'Cascadia Code', Consolas, monospace" font-size="8" letter-spacing="1.4" fill="#8a9fc4">AUG / REVIEW</text>
+                </svg>
+              </div>
+            </a>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-cat">随笔</span>
+                <span class="dot" aria-hidden="true"></span>
+                <time datetime="2026-08-01">2026.08.01</time>
+              </div>
+              <h3 class="post-title"><a href="article.html">202608 文章总览</a></h3>
+              <p class="post-desc">一个月里写下的东西，按月收拢成一张目录，方便回头看自己走过了哪些路。</p>
+              <div class="post-foot">
+                <span>总结 / 索引</span>
+                <span class="post-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="list-foot">
+          <a class="btn btn-outline" href="articles.html">
+            查看全部 126 篇文章
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="站点信息">
+        <section class="card author-card reveal" id="about" aria-labelledby="about-title">
+          <div class="author-banner" aria-hidden="true"></div>
+          <div class="author-body">
+            <div class="author-avatar" aria-hidden="true">j</div>
+            <h3 class="author-name" id="about-title">jyoushitou</h3>
+            <p class="author-role">记录者 · 后端学习者</p>
+            <p class="author-bio">在代码与日常之间来回走动，偶尔抬头看看星星。把走过的路，写成自己的星图。</p>
+            <div class="author-socials">
+              <a class="social-btn" href="https://github.com/jyoushitou" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5.1 5.1 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5.1 5.1 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>
+              </a>
+              <a class="social-btn" href="feed.xml" aria-label="RSS 订阅">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1" fill="currentColor"/></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card reveal" id="tags" style="--delay: 80ms" aria-labelledby="tags-title">
+          <div class="card-head">
+            <h3 id="tags-title">标签</h3>
+            <span class="card-count">21</span>
+          </div>
+          <div class="tag-cloud">
+            <a class="tag-pill" href="articles.html?tag=%E6%97%A5%E5%B8%B8">日常<span>31</span></a>
+            <a class="tag-pill" href="articles.html?tag=C%2B%2B">C++<span>17</span></a>
+            <a class="tag-pill" href="articles.html?tag=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86">计算机组成原理<span>5</span></a>
+            <a class="tag-pill" href="articles.html?tag=MiniOB">MiniOB<span>4</span></a>
+            <a class="tag-pill" href="articles.html?tag=Java">Java<span>3</span></a>
+            <a class="tag-pill" href="articles.html?tag=Test">Test<span>3</span></a>
+            <a class="tag-pill" href="articles.html?tag=Proto">Proto<span>3</span></a>
+            <a class="tag-pill" href="articles.html?tag=%E6%A1%86%E6%9E%B6">框架<span>2</span></a>
+            <a class="tag-pill" href="articles.html?tag=%E7%AC%94%E8%AE%B0">笔记<span>3</span></a>
+          </div>
+          <a class="card-more" href="tags.html">
+            全部标签
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </section>
+
+        <section class="card reveal" id="archive" style="--delay: 160ms" aria-labelledby="archive-title">
+          <div class="card-head">
+            <h3 id="archive-title">归档</h3>
+            <span class="card-count">按月份</span>
+          </div>
+          <ul class="archive-list">
+            <li><a href="archive.html"><span>2026.12</span><i aria-hidden="true"></i><b>01</b></a></li>
+            <li><a href="archive.html"><span>2026.11</span><i aria-hidden="true"></i><b>02</b></a></li>
+            <li><a href="archive.html"><span>2026.10</span><i aria-hidden="true"></i><b>22</b></a></li>
+            <li><a href="archive.html"><span>2026.09</span><i aria-hidden="true"></i><b>20</b></a></li>
+            <li><a href="archive.html"><span>2026.08</span><i aria-hidden="true"></i><b>30</b></a></li>
+          </ul>
+          <a class="card-more" href="archive.html">
+            全部归档
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+              <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+              <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+            </svg>
+            <span class="brand-name">Starry <em>Notes</em></span>
+          </a>
+          <p>把代码与日常，写成自己的星图。写给自己，也写给偶然路过的你。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>浏览</h4>
+            <a href="articles.html">文章</a>
+            <a href="starmap.html">星图</a>
+            <a href="archive.html">归档</a>
+            <a href="tags.html">标签</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于</h4>
+            <a href="about.html">关于我</a>
+            <a href="https://github.com/jyoushitou" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="feed.xml">RSS 订阅</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 jyoushitou · Starry Notes</span>
+        <span>Rust · C++ · Vue · 由好奇心驱动</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Starry Notes</div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <section class="search-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索文章标题、标签…" autocomplete="off" spellcheck="false" aria-label="搜索文章">
+        <kbd class="search-esc">ESC</kbd>
+      </div>
+      <div class="search-body">
+        <p class="search-label" id="searchLabel">最近文章</p>
+        <div id="searchResults"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/post-index.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

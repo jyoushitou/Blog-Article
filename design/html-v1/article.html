@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>博客链路 · Starry Notes</title>
+  <meta name="description" content="从浏览器里的一个 fetch 开始，把 Vue → RPCGateway → Blog.rs 的完整调用链，一层一层摊开来看。">
+  <meta name="theme-color" content="#060a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1124'/%3E%3Cpath d='M16 5c.6 6 4.9 10 10.5 10.6C20.9 16.2 16.6 20.2 16 26c-.6-5.8-4.9-9.8-10.5-10.4C11.1 15 15.4 11 16 5z' fill='%238bd3ff'/%3E%3C/svg%3E">
+  <script>
+    try {
+      var themeParam = new URLSearchParams(window.location.search).get('theme');
+      var savedTheme = localStorage.getItem('sn-theme');
+      if (themeParam === 'light' || themeParam === 'dark') {
+        document.documentElement.dataset.theme = themeParam;
+      } else if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="reading-bar" aria-hidden="true"><i id="readingBar"></i></div>
+
+  <div class="bg" aria-hidden="true">
+    <canvas id="stars"></canvas>
+  </div>
+
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+          <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+          <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+        </svg>
+        <span class="brand-name">Starry <em>Notes</em></span>
+        <span class="brand-by">By Jyoushitou</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a class="is-active" href="articles.html" aria-current="page">文章</a>
+        <a href="starmap.html">星图</a>
+        <a href="archive.html">归档</a>
+        <a href="tags.html">标签</a>
+        <a href="about.html">关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="打开搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>搜索</span>
+          <kbd data-search-kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+      <a href="index.html">首页</a>
+      <a href="articles.html" aria-current="page">文章</a>
+      <a href="starmap.html">星图</a>
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main" class="article-page">
+    <header class="article-head shell reveal">
+      <div class="article-head-inner">
+        <a class="back-link" href="articles.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+          返回文章列表
+        </a>
+        <div class="article-tags">
+          <a class="tag-pill" href="articles.html?tag=%E6%A1%86%E6%9E%B6">框架</a>
+          <a class="tag-pill" href="articles.html?tag=Test">Test</a>
+        </div>
+        <h1>博客链路</h1>
+        <p class="article-deck">从浏览器里的一个 fetch 开始，把 Vue → RPCGateway → Blog.rs 的完整调用链，一层一层摊开来看。</p>
+        <div class="article-meta-row">
+          <div class="byline">
+            <span class="byline-avatar" aria-hidden="true">j</span>
+            <span class="byline-text">
+              <strong>jyoushitou</strong>
+              <span>2026 年 8 月 28 日 · 约 12 分钟阅读</span>
+            </span>
+          </div>
+          <button class="share-btn" type="button" data-copy-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></svg>
+            <span>复制链接</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="article-layout shell">
+      <div class="article-main">
+        <article class="prose" id="articleBody">
+          <p class="lead">一次文章列表请求，看起来只是 <code>fetch('/api/articles')</code> 一行代码。但在这行代码后面，请求会穿过浏览器、C++ 网关和 Rust 服务，再原路返回。把这条链路完整画出来，是理解这个博客架构最直接的方式。</p>
+
+          <h2 id="overview">一、总体架构：三段式链路</h2>
+          <p>这个博客的后端只有三个角色：浏览器里的 <strong>Vue 前端</strong>、负责转发的 <strong>RPCGateway</strong>，以及最终回答问题的 <strong>Blog.rs</strong>。它们各自只做一件事：</p>
+          <ul class="dot-list">
+            <li><strong>Vue 前端</strong>：只关心 <code>/api/articles</code> 返回的 JSON；</li>
+            <li><strong>RPCGateway</strong>：接住 HTTP 请求，换成内部帧协议，再把回包送回对应的会话；</li>
+            <li><strong>Blog.rs</strong>：读帧、路由、写帧，返回文章列表或详情。</li>
+          </ul>
+
+          <figure class="flow-figure">
+            <div class="flow">
+              <div class="flow-node">
+                <span class="flow-step">01</span>
+                <span class="flow-kicker">CLIENT</span>
+                <strong>Vue 前端</strong>
+                <span class="flow-code">fetch('/api/articles')</span>
+              </div>
+              <div class="flow-link" aria-hidden="true"><span>HTTP :8080</span><i></i></div>
+              <div class="flow-node">
+                <span class="flow-step">02</span>
+                <span class="flow-kicker">GATEWAY</span>
+                <strong>RPCGateway</strong>
+                <span class="flow-code">HandleVueBiz(session, path)</span>
+              </div>
+              <div class="flow-link" aria-hidden="true"><span>TCP :60919</span><i></i></div>
+              <div class="flow-node">
+                <span class="flow-step">03</span>
+                <span class="flow-kicker">SERVICE</span>
+                <strong>Blog.rs</strong>
+                <span class="flow-code">route(&amp;cmd)</span>
+              </div>
+            </div>
+            <figcaption>图 1 · 文章列表请求的三段式路径</figcaption>
+          </figure>
+
+          <blockquote>
+            <p>Vue 只管发请求，网关只管转发，Blog.rs 只管回答。</p>
+          </blockquote>
+
+          <h2 id="journey">二、一次请求的旅程</h2>
+          <p>把一次 <code>GET /api/articles</code> 拆开，会得到四步：</p>
+          <ol class="steps">
+            <li>
+              <div>
+                <strong>浏览器发起请求</strong>
+                <p><code>fetch('/api/articles')</code> 是一个普通的 HTTP GET。网关的 <code>HttpServer</code> 接住它，把 path 当作命令字符串。</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>网关记住“谁在等”</strong>
+                <p>生成自增的 <code>msg_id</code>，把 HTTP 会话存进 <code>g_pending</code>，再按帧协议发给 Blog.rs。网关不阻塞等待回包。</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Blog.rs 读帧并路由</strong>
+                <p>先读 12 字节头（8 字节 <code>msg_id</code> + 4 字节长度），再读 body；<code>route()</code> 匹配到 <code>mock_article_list()</code>。</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>原路返回</strong>
+                <p>Blog.rs 用同一个 <code>msg_id</code> 写回 JSON；网关在 <code>ClientWork</code> 里找回对应会话，把 HTTP 响应写给浏览器。</p>
+              </div>
+            </li>
+          </ol>
+
+          <h2 id="frame">三、帧协议：msg_id + 长度 + 内容</h2>
+          <p>网关与 Blog.rs 之间不聊 HTTP，只传一种很朴素的帧：<strong>8 字节大端 msg_id</strong>、<strong>4 字节大端 body 长度</strong>，以及可变长度的 body。收到回包时，用 msg_id 就能找到当初等待的那个 HTTP 会话。</p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-lang">rust</span>
+              <span class="code-file">NetServer.rs</span>
+              <button class="copy-btn" type="button" data-copy>
+                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                <span>复制</span>
+              </button>
+            </div>
+            <pre><code><span class="tok-com">// 读帧</span>
+<span class="tok-kw">let</span> msg_id = u64::from_be_bytes(...);   <span class="tok-com">// 8 字节大端</span>
+<span class="tok-kw">let</span> msg_len = u32::from_be_bytes(...);  <span class="tok-com">// 4 字节大端</span>
+stream.read_exact(<span class="tok-kw">&amp;mut</span> body).<span class="tok-kw">await</span>;     <span class="tok-com">// 读消息体</span>
+
+<span class="tok-com">// 写帧</span>
+buf.extend_from_slice(<span class="tok-kw">&amp;</span>msg_id.to_be_bytes());                <span class="tok-com">// 8 字节大端</span>
+buf.extend_from_slice(<span class="tok-kw">&amp;</span>(body.len() <span class="tok-kw">as</span> u32).to_be_bytes());   <span class="tok-com">// 4 字节大端</span>
+buf.extend_from_slice(body);</code></pre>
+          </div>
+
+          <h2 id="table">四、数据流一览</h2>
+          <p>把上面的过程压进一张表，三种形态的转换就很清楚了。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">阶段</th>
+                  <th scope="col">数据形态</th>
+                  <th scope="col">载体 / 协议</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vue → 网关</td>
+                  <td><code>GET /api/articles</code></td>
+                  <td>HTTP/1.1 :8080</td>
+                </tr>
+                <tr>
+                  <td>网关 → Blog.rs</td>
+                  <td>帧（msg_id + body_len + body）</td>
+                  <td>TCP :60919</td>
+                </tr>
+                <tr>
+                  <td>Blog.rs 路由</td>
+                  <td><code>(msg_id, cmd)</code> → JSON</td>
+                  <td>内存</td>
+                </tr>
+                <tr>
+                  <td>回程</td>
+                  <td>帧 → HTTP Response</td>
+                  <td>原路返回</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="takeaway">五、写在最后</h2>
+          <p>这条链路里没有复杂的东西，难的是每一层都清楚自己该做什么：Vue 负责发请求，网关负责转发和配对，Blog.rs 负责回答。想清楚这一点，再去看代码里的每一个函数，就都有了位置。</p>
+
+          <div class="note">
+            <span class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+            </span>
+            <div class="note-body">
+              <strong>读代码的小建议</strong>
+              <p>先沿着一条真实的请求走一遍，再回头看目录结构。比起从 main 函数开始顺序阅读，带着链路去看代码更容易建立整体感。</p>
+            </div>
+          </div>
+        </article>
+
+        <footer class="article-foot">
+          <div class="foot-tags">
+            <span class="label">标签</span>
+            <a class="tag-pill" href="articles.html?tag=%E6%A1%86%E6%9E%B6">框架</a>
+            <a class="tag-pill" href="articles.html?tag=Test">Test</a>
+          </div>
+          <div class="post-nav">
+            <span aria-hidden="true"></span>
+            <a class="post-nav-next" href="articles.html">
+              <span>全部文章 →</span>
+              <strong>返回文章列表</strong>
+            </a>
+          </div>
+          <div class="article-end">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+            <span>感谢阅读</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="currentColor"/></svg>
+            <a href="#top">回到顶部</a>
+          </div>
+        </footer>
+      </div>
+
+      <aside class="toc" aria-label="文章目录">
+        <p class="toc-title">目录</p>
+        <nav class="toc-nav">
+          <a class="is-active" href="#overview">总体架构</a>
+          <a href="#journey">一次请求的旅程</a>
+          <a href="#frame">帧协议</a>
+          <a href="#table">数据流一览</a>
+          <a href="#takeaway">写在最后</a>
+        </nav>
+        <div class="toc-progress">
+          <div class="toc-progress-label">
+            <span>阅读进度</span>
+            <b id="tocPercent">0%</b>
+          </div>
+          <div class="toc-track"><i id="tocTrack"></i></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Starry Notes 首页">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse cx="20" cy="20" rx="16.5" ry="8" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.1"/>
+              <path d="M20 6.5c.7 6.7 5.3 11.3 12 12-6.7.7-11.3 5.3-12 12-.7-6.7-5.3-11.3-12-12 6.7-.7 11.3-5.3 12-12Z" fill="currentColor"/>
+              <circle cx="33" cy="8.5" r="1.8" fill="#8bd3ff"/>
+            </svg>
+            <span class="brand-name">Starry <em>Notes</em></span>
+          </a>
+          <p>把代码与日常，写成自己的星图。写给自己，也写给偶然路过的你。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>浏览</h4>
+            <a href="articles.html">文章</a>
+            <a href="starmap.html">星图</a>
+            <a href="archive.html">归档</a>
+            <a href="tags.html">标签</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于</h4>
+            <a href="about.html">关于我</a>
+            <a href="https://github.com/jyoushitou" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="feed.xml">RSS 订阅</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 jyoushitou · Starry Notes</span>
+        <span>Rust · C++ · Vue · 由好奇心驱动</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Starry Notes</div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <section class="search-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索文章标题、标签…" autocomplete="off" spellcheck="false" aria-label="搜索文章">
+        <kbd class="search-esc">ESC</kbd>
+      </div>
+      <div class="search-body">
+        <p class="search-label" id="searchLabel">最近文章</p>
+        <div id="searchResults"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/post-index.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

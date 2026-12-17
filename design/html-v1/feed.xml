@@ -1,0 +1,892 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Starry Notes</title>
+    <link>https://jyoushitou.github.io/</link>
+    <description>jyoushitou 的个人博客：技术笔记、日常复盘与月度总结。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <item>
+      <title>20261217</title>
+      <link>https://jyoushitou.github.io/post-2026_12_17.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_12_17.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.12.17 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20261107</title>
+      <link>https://jyoushitou.github.io/post-2026_11_07.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_11_07.html</guid>
+      <pubDate>Sat, 07 Nov 2026 08:00:00 +0800</pubDate>
+      <description>这一篇全是网关（GateWay）落地过程中真正卡住过我的东西。不是"API 怎么用"，而是为什么这样写会死、那样写才会活。</description>
+    </item>
+    <item>
+      <title>20261101</title>
+      <link>https://jyoushitou.github.io/post-2026_11_01.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_11_01.html</guid>
+      <pubDate>Sun, 01 Nov 2026 08:00:00 +0800</pubDate>
+      <description>MySQLPool 继承了 std::enablesharedfromthis&lt;MySQLPool，构造 Guard 时要用 sharedfromthis() 把池留住。但单例原来是这么写的：</description>
+    </item>
+    <item>
+      <title>20261031</title>
+      <link>https://jyoushitou.github.io/post-2026_10_31.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_31.html</guid>
+      <pubDate>Sat, 31 Oct 2026 08:00:00 +0800</pubDate>
+      <description>这样就会在放弃返回值时发出警告</description>
+    </item>
+    <item>
+      <title>20261029</title>
+      <link>https://jyoushitou.github.io/post-2026_10_29.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_29.html</guid>
+      <pubDate>Thu, 29 Oct 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.10.29 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20261028</title>
+      <link>https://jyoushitou.github.io/post-2026_10_28.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_28.html</guid>
+      <pubDate>Wed, 28 Oct 2026 08:00:00 +0800</pubDate>
+      <description>或者使用这个(这个对于大文件的读取快)</description>
+    </item>
+    <item>
+      <title>Protobuf 类型映射</title>
+      <link>https://jyoushitou.github.io/post-protobuf-type-mapping.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-protobuf-type-mapping.html</guid>
+      <pubDate>Tue, 27 Oct 2026 08:00:00 +0800</pubDate>
+      <description>Protobuf 标量类型在 C++、Java、Python、Go、Rust 等语言中的映射表。</description>
+    </item>
+    <item>
+      <title>20261027</title>
+      <link>https://jyoushitou.github.io/post-2026_10_27.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_27.html</guid>
+      <pubDate>Tue, 27 Oct 2026 08:00:00 +0800</pubDate>
+      <description>可以看出c++的vector</description>
+    </item>
+    <item>
+      <title>20261024</title>
+      <link>https://jyoushitou.github.io/post-2026_10_24.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_24.html</guid>
+      <pubDate>Sat, 24 Oct 2026 08:00:00 +0800</pubDate>
+      <description>线程相关</description>
+    </item>
+    <item>
+      <title>20261021</title>
+      <link>https://jyoushitou.github.io/post-2026_10_21.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_21.html</guid>
+      <pubDate>Wed, 21 Oct 2026 08:00:00 +0800</pubDate>
+      <description>Protocol Buffers 的关键字、标量类型与语法速查。</description>
+    </item>
+    <item>
+      <title>C++ using 的几种用法</title>
+      <link>https://jyoushitou.github.io/post-2026_10_17.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_17.html</guid>
+      <pubDate>Sat, 17 Oct 2026 08:00:00 +0800</pubDate>
+      <description>using 声明、类型别名、using namespace，以及它们的边界。</description>
+    </item>
+    <item>
+      <title>C++ 线程库</title>
+      <link>https://jyoushitou.github.io/post-2026_10_14.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_14.html</guid>
+      <pubDate>Wed, 14 Oct 2026 08:00:00 +0800</pubDate>
+      <description>从 std::thread 到 std::jthread，把线程的创建、同步和生命周期重新过一遍。</description>
+    </item>
+    <item>
+      <title>20261013</title>
+      <link>https://jyoushitou.github.io/post-2026_10_13.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_13.html</guid>
+      <pubDate>Tue, 13 Oct 2026 08:00:00 +0800</pubDate>
+      <description>c++强制类型转换</description>
+    </item>
+    <item>
+      <title>又熬了一天</title>
+      <link>https://jyoushitou.github.io/post-2026_10_12.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_12.html</guid>
+      <pubDate>Mon, 12 Oct 2026 08:00:00 +0800</pubDate>
+      <description>普普通通的一天：写代码、吃饭、抬头看了看月亮。</description>
+    </item>
+    <item>
+      <title>20261011</title>
+      <link>https://jyoushitou.github.io/post-2026_10_11.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_11.html</guid>
+      <pubDate>Sun, 11 Oct 2026 08:00:00 +0800</pubDate>
+      <description>又熬了一天</description>
+    </item>
+    <item>
+      <title>20261010</title>
+      <link>https://jyoushitou.github.io/post-2026_10_10.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_10.html</guid>
+      <pubDate>Sat, 10 Oct 2026 08:00:00 +0800</pubDate>
+      <description>又熬了一天</description>
+    </item>
+    <item>
+      <title>20261009</title>
+      <link>https://jyoushitou.github.io/post-2026_10_09.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_09.html</guid>
+      <pubDate>Fri, 09 Oct 2026 08:00:00 +0800</pubDate>
+      <description>又熬了一天</description>
+    </item>
+    <item>
+      <title>20261008</title>
+      <link>https://jyoushitou.github.io/post-2026_10_08.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_08.html</guid>
+      <pubDate>Thu, 08 Oct 2026 08:00:00 +0800</pubDate>
+      <description>满课加感冒，感觉人要死了</description>
+    </item>
+    <item>
+      <title>20261007</title>
+      <link>https://jyoushitou.github.io/post-2026_10_07.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_07.html</guid>
+      <pubDate>Wed, 07 Oct 2026 08:00:00 +0800</pubDate>
+      <description>回学校了，好累</description>
+    </item>
+    <item>
+      <title>20261006</title>
+      <link>https://jyoushitou.github.io/post-2026_10_06.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_06.html</guid>
+      <pubDate>Tue, 06 Oct 2026 08:00:00 +0800</pubDate>
+      <description>感觉感冒更加严重了,和高中同学去西湖玩了一谈天</description>
+    </item>
+    <item>
+      <title>20261005</title>
+      <link>https://jyoushitou.github.io/post-2026_10_05.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_05.html</guid>
+      <pubDate>Mon, 05 Oct 2026 08:00:00 +0800</pubDate>
+      <description>感觉感冒更加严重了</description>
+    </item>
+    <item>
+      <title>20261004</title>
+      <link>https://jyoushitou.github.io/post-2026_10_04.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_04.html</guid>
+      <pubDate>Sun, 04 Oct 2026 08:00:00 +0800</pubDate>
+      <description>做了5个小时的车，感觉好累</description>
+    </item>
+    <item>
+      <title>20261003</title>
+      <link>https://jyoushitou.github.io/post-2026_10_03.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_03.html</guid>
+      <pubDate>Sat, 03 Oct 2026 08:00:00 +0800</pubDate>
+      <description>mcmod</description>
+    </item>
+    <item>
+      <title>20261002</title>
+      <link>https://jyoushitou.github.io/post-2026_10_02.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_02.html</guid>
+      <pubDate>Fri, 02 Oct 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.10.02 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20261001</title>
+      <link>https://jyoushitou.github.io/post-2026_10_01.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_10_01.html</guid>
+      <pubDate>Thu, 01 Oct 2026 08:00:00 +0800</pubDate>
+      <description>国庆快乐！</description>
+    </item>
+    <item>
+      <title>20260929</title>
+      <link>https://jyoushitou.github.io/post-2026_09_29.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_29.html</guid>
+      <pubDate>Tue, 29 Sep 2026 08:00:00 +0800</pubDate>
+      <description>满课😭</description>
+    </item>
+    <item>
+      <title>20260929</title>
+      <link>https://jyoushitou.github.io/post-2026_09_29-2.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_29-2.html</guid>
+      <pubDate>Tue, 29 Sep 2026 08:00:00 +0800</pubDate>
+      <description>搞懂了miniob</description>
+    </item>
+    <item>
+      <title>20260928</title>
+      <link>https://jyoushitou.github.io/post-2026_09_28.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_28.html</guid>
+      <pubDate>Mon, 28 Sep 2026 08:00:00 +0800</pubDate>
+      <description>miniob physical operator</description>
+    </item>
+    <item>
+      <title>Java 的类</title>
+      <link>https://jyoushitou.github.io/post-2026_09_27.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_27.html</guid>
+      <pubDate>Sun, 27 Sep 2026 08:00:00 +0800</pubDate>
+      <description>数组、面向对象和静态变量，把 Java 的基础重新理了一遍。</description>
+    </item>
+    <item>
+      <title>20260926</title>
+      <link>https://jyoushitou.github.io/post-2026_09_26.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_26.html</guid>
+      <pubDate>Sat, 26 Sep 2026 08:00:00 +0800</pubDate>
+      <description>java的类</description>
+    </item>
+    <item>
+      <title>20260925</title>
+      <link>https://jyoushitou.github.io/post-2026_09_25.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_25.html</guid>
+      <pubDate>Fri, 25 Sep 2026 08:00:00 +0800</pubDate>
+      <description>cmake，虽然已经在用了，但还是没有系统的学习</description>
+    </item>
+    <item>
+      <title>20260923</title>
+      <link>https://jyoushitou.github.io/post-2026_09_23.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_23.html</guid>
+      <pubDate>Wed, 23 Sep 2026 08:00:00 +0800</pubDate>
+      <description>可恶的学校，满课3天了！solver</description>
+    </item>
+    <item>
+      <title>20260919</title>
+      <link>https://jyoushitou.github.io/post-2026_09_19.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_19.html</guid>
+      <pubDate>Sat, 19 Sep 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.09.19 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260917</title>
+      <link>https://jyoushitou.github.io/post-2026_09_17.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_17.html</guid>
+      <pubDate>Thu, 17 Sep 2026 08:00:00 +0800</pubDate>
+      <description>post</description>
+    </item>
+    <item>
+      <title>20260916</title>
+      <link>https://jyoushitou.github.io/post-2026_09_16.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_16.html</guid>
+      <pubDate>Wed, 16 Sep 2026 08:00:00 +0800</pubDate>
+      <description>还在网络通讯中蛄蛹</description>
+    </item>
+    <item>
+      <title>2026_09_15总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_15.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_15.html</guid>
+      <pubDate>Tue, 15 Sep 2026 08:00:00 +0800</pubDate>
+      <description>post投送</description>
+    </item>
+    <item>
+      <title>总线控制</title>
+      <link>https://jyoushitou.github.io/post-2026_09_14.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_14.html</guid>
+      <pubDate>Mon, 14 Sep 2026 08:00:00 +0800</pubDate>
+      <description>总线通讯控制：同步方式、仲裁与一次课堂笔记。</description>
+    </item>
+    <item>
+      <title>2026_09_13总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_13.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_13.html</guid>
+      <pubDate>Sun, 13 Sep 2026 08:00:00 +0800</pubDate>
+      <description>玩mc!</description>
+    </item>
+    <item>
+      <title>2026_09_10总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_10.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_10.html</guid>
+      <pubDate>Thu, 10 Sep 2026 08:00:00 +0800</pubDate>
+      <description>结束了8天的实训好累</description>
+    </item>
+    <item>
+      <title>2026_09_10总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_10-3.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_10-3.html</guid>
+      <pubDate>Thu, 10 Sep 2026 08:00:00 +0800</pubDate>
+      <description>JSON解析</description>
+    </item>
+    <item>
+      <title>2026_09_10总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_10-2.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_10-2.html</guid>
+      <pubDate>Thu, 10 Sep 2026 08:00:00 +0800</pubDate>
+      <description>感觉不如暑假学得多,总线</description>
+    </item>
+    <item>
+      <title>20260906</title>
+      <link>https://jyoushitou.github.io/post-2026_09_06.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_06.html</guid>
+      <pubDate>Sun, 06 Sep 2026 08:00:00 +0800</pubDate>
+      <description>生日这天，也写下了 rust 与 protobuf 的序列化笔记。</description>
+    </item>
+    <item>
+      <title>2026_09_03总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_03.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_03.html</guid>
+      <pubDate>Thu, 03 Sep 2026 08:00:00 +0800</pubDate>
+      <description>仍在更新json到proto的解析</description>
+    </item>
+    <item>
+      <title>2026_09_02总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_02.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_02.html</guid>
+      <pubDate>Wed, 02 Sep 2026 08:00:00 +0800</pubDate>
+      <description>更新了json的解析</description>
+    </item>
+    <item>
+      <title>2026_09_01总结</title>
+      <link>https://jyoushitou.github.io/post-2026_09_01.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_09_01.html</guid>
+      <pubDate>Tue, 01 Sep 2026 08:00:00 +0800</pubDate>
+      <description>JSON解析续</description>
+    </item>
+    <item>
+      <title>2026-08-31</title>
+      <link>https://jyoushitou.github.io/post-2026_08_31.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_08_31.html</guid>
+      <pubDate>Mon, 31 Aug 2026 08:00:00 +0800</pubDate>
+      <description>更新了端口</description>
+    </item>
+    <item>
+      <title>线程池</title>
+      <link>https://jyoushitou.github.io/post-2026_08_30.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_08_30.html</guid>
+      <pubDate>Sun, 30 Aug 2026 08:00:00 +0800</pubDate>
+      <description>线程池</description>
+    </item>
+    <item>
+      <title>2026年8月29日</title>
+      <link>https://jyoushitou.github.io/post-2026_08_29.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_08_29.html</guid>
+      <pubDate>Sat, 29 Aug 2026 08:00:00 +0800</pubDate>
+      <description>回学校，通宵了</description>
+    </item>
+    <item>
+      <title>博客网关的问答</title>
+      <link>https://jyoushitou.github.io/post-Blog_question.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-Blog_question.html</guid>
+      <pubDate>Fri, 28 Aug 2026 08:00:00 +0800</pubDate>
+      <description>只是为了自己学习的</description>
+    </item>
+    <item>
+      <title>博客框架</title>
+      <link>https://jyoushitou.github.io/post-Blog_meta.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-Blog_meta.html</guid>
+      <pubDate>Fri, 28 Aug 2026 08:00:00 +0800</pubDate>
+      <description>部署了博客</description>
+    </item>
+    <item>
+      <title>2026年8月28日</title>
+      <link>https://jyoushitou.github.io/post-2026_08_28.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_08_28.html</guid>
+      <pubDate>Fri, 28 Aug 2026 08:00:00 +0800</pubDate>
+      <description>部署了博客</description>
+    </item>
+    <item>
+      <title>博客链路</title>
+      <link>https://jyoushitou.github.io/article.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/article.html</guid>
+      <pubDate>Fri, 28 Aug 2026 08:00:00 +0800</pubDate>
+      <description>从浏览器里的一个 fetch 开始，把 Vue → RPCGateway → Blog.rs 的完整调用链，一层一层摊开来看。</description>
+    </item>
+    <item>
+      <title>新的博客后端测试</title>
+      <link>https://jyoushitou.github.io/post-test.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-test.html</guid>
+      <pubDate>Wed, 26 Aug 2026 08:00:00 +0800</pubDate>
+      <description>这是用来测试博客系统是否正常工作。</description>
+    </item>
+    <item>
+      <title>20260825 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-25-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-25-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 25 Aug 2026 08:00:00 +0800</pubDate>
+      <description>标准库中用于 std::sharedptr 动态类型转换 的函数模板。它和普通 dynamiccast 作用类似，但操作对象是智能指针</description>
+    </item>
+    <item>
+      <title>20260824 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-24-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-24-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 24 Aug 2026 08:00:00 +0800</pubDate>
+      <description>HTTP 状态码由三位数字组成，第一位数字表示响应的类别，共分为五类。</description>
+    </item>
+    <item>
+      <title>20260823 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-23-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-23-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sun, 23 Aug 2026 08:00:00 +0800</pubDate>
+      <description>原子地读取全局 EXITFLAG 的值，Ordering::Relaxed 表示只保证读取操作本身的原子性，不建立任何内存顺序保证。</description>
+    </item>
+    <item>
+      <title>20260822 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-22-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-22-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 22 Aug 2026 08:00:00 +0800</pubDate>
+      <description>接下来将从自己的个人项目学习</description>
+    </item>
+    <item>
+      <title>20260820 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-20-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-20-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 20 Aug 2026 08:00:00 +0800</pubDate>
+      <description>使用 function 关键字定义，后面紧跟函数名。</description>
+    </item>
+    <item>
+      <title>20260819 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-19-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-19-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 19 Aug 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.08.19 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260818 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-18-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-18-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 18 Aug 2026 08:00:00 +0800</pubDate>
+      <description>准备数据状态（Arrange）</description>
+    </item>
+    <item>
+      <title>20260817 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-17-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-17-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 17 Aug 2026 08:00:00 +0800</pubDate>
+      <description>每个引用有自己的生命周期</description>
+    </item>
+    <item>
+      <title>20260814 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-14-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-14-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 14 Aug 2026 08:00:00 +0800</pubDate>
+      <description>编译器会使用占位符替换</description>
+    </item>
+    <item>
+      <title>20260813 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-13-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-13-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 13 Aug 2026 08:00:00 +0800</pubDate>
+      <description>编译时提示错误，并提示你处理</description>
+    </item>
+    <item>
+      <title>20260812 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-12-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-12-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 12 Aug 2026 08:00:00 +0800</pubDate>
+      <description>需要定义mut后才可以修改</description>
+    </item>
+    <item>
+      <title>20260811 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-11-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-11-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 11 Aug 2026 08:00:00 +0800</pubDate>
+      <description>包含一个Cargo.toml</description>
+    </item>
+    <item>
+      <title>20260810 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-10-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-10-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 10 Aug 2026 08:00:00 +0800</pubDate>
+      <description>允许我们列举所有值</description>
+    </item>
+    <item>
+      <title>20260808 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-08-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-08-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 08 Aug 2026 08:00:00 +0800</pubDate>
+      <description>boost::asio::post 是线程安全的，你可以在任何线程里调用它，把任务扔回 iocontext 的事件循环去排队执行。所以它最常见的用途是——工作线程算完结果后，把任务投递回主事件循环，这样就能安全地操作 socket、更新共享状态，避免自己加一堆锁。注意 post…</description>
+    </item>
+    <item>
+      <title>20260807 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-07-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-07-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 07 Aug 2026 08:00:00 +0800</pubDate>
+      <description>此时函数只是借用了所有权，结束后所有权仍然在main</description>
+    </item>
+    <item>
+      <title>20260806 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-06-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-06-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 06 Aug 2026 08:00:00 +0800</pubDate>
+      <description>不持有所有权的数据类型</description>
+    </item>
+    <item>
+      <title>20260805 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-05-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-05-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 05 Aug 2026 08:00:00 +0800</pubDate>
+      <description>取消默认的隐式构造</description>
+    </item>
+    <item>
+      <title>20260804 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-04-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-04-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 04 Aug 2026 08:00:00 +0800</pubDate>
+      <description>值传递给函数，要么移动要么复制</description>
+    </item>
+    <item>
+      <title>20260803 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-03-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-03-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 03 Aug 2026 08:00:00 +0800</pubDate>
+      <description>使用snake case命名规范</description>
+    </item>
+    <item>
+      <title>20260802 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-02-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-02-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sun, 02 Aug 2026 08:00:00 +0800</pubDate>
+      <description>在VS code可以使用!+enter快速填写框架</description>
+    </item>
+    <item>
+      <title>202608 文章总览</title>
+      <link>https://jyoushitou.github.io/post-2026-08-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 01 Aug 2026 08:00:00 +0800</pubDate>
+      <description>2026 年 8 月的文章总览，把这个月写下的东西收拢成一张目录。</description>
+    </item>
+    <item>
+      <title>20260801 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-08-01-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-08-01-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 01 Aug 2026 08:00:00 +0800</pubDate>
+      <description>将多个值放到一个类型里</description>
+    </item>
+    <item>
+      <title>20260731 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-31-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-31-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 31 Jul 2026 08:00:00 +0800</pubDate>
+      <description>为每个iocontext分配一个线程里</description>
+    </item>
+    <item>
+      <title>20260730 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-30-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-30-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 30 Jul 2026 08:00:00 +0800</pubDate>
+      <description>捕获控制台/外部命令，控制退出</description>
+    </item>
+    <item>
+      <title>20260729 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-29-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-29-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 29 Jul 2026 08:00:00 +0800</pubDate>
+      <description>各变量随进程结束而结束</description>
+    </item>
+    <item>
+      <title>20260728 总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-28-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-28-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 28 Jul 2026 08:00:00 +0800</pubDate>
+      <description>Session层注册一个读事件</description>
+    </item>
+    <item>
+      <title>20260727总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-27-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-27-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 27 Jul 2026 08:00:00 +0800</pubDate>
+      <description>对比asyncreadsome,asyncread这个函数指定读取字节数只有读完才调用回调函数</description>
+    </item>
+    <item>
+      <title>20260726总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-26-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-26-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sun, 26 Jul 2026 08:00:00 +0800</pubDate>
+      <description>将c++对象序列化为json</description>
+    </item>
+    <item>
+      <title>20260725总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-25%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-25%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 25 Jul 2026 08:00:00 +0800</pubDate>
+      <description>只需要protobuf序列化后出入原本的string位置即可</description>
+    </item>
+    <item>
+      <title>20260724总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-24-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-24-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 24 Jul 2026 08:00:00 +0800</pubDate>
+      <description>使用protobuf等序列化成字符串</description>
+    </item>
+    <item>
+      <title>20260723总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-23-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-23-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 23 Jul 2026 08:00:00 +0800</pubDate>
+      <description>多个数据包在服务器收到数据包，导致tcp缓冲区，导致数据粘在一起了</description>
+    </item>
+    <item>
+      <title>20260722总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-22-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-22-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 22 Jul 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.07.22 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260721总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-21-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-21-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 21 Jul 2026 08:00:00 +0800</pubDate>
+      <description>昨天的handleread和handlewrite代码致使可能会两次delete this，造成报错</description>
+    </item>
+    <item>
+      <title>20260720总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-20-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-20-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 20 Jul 2026 08:00:00 +0800</pubDate>
+      <description>TCP 会话（Session）</description>
+    </item>
+    <item>
+      <title>20260719总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-19-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-19-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sun, 19 Jul 2026 08:00:00 +0800</pubDate>
+      <description>保证异步的时序性</description>
+    </item>
+    <item>
+      <title>20260718总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-18-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-18-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 18 Jul 2026 08:00:00 +0800</pubDate>
+      <description>可能会使数据流混乱</description>
+    </item>
+    <item>
+      <title>20260717总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-17-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-17-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 17 Jul 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.07.17 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260716总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-16-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-16-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 16 Jul 2026 08:00:00 +0800</pubDate>
+      <description>用于发送数据的对象</description>
+    </item>
+    <item>
+      <title>20260715总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-15%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-15%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 15 Jul 2026 08:00:00 +0800</pubDate>
+      <description>胡桃生日快乐啊！</description>
+    </item>
+    <item>
+      <title>20260714总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-14-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-14-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 14 Jul 2026 08:00:00 +0800</pubDate>
+      <description>将变量及一些方法临时变为原子一个整体，避免因为多线程导致的bug</description>
+    </item>
+    <item>
+      <title>20260711总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-11-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-11-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 11 Jul 2026 08:00:00 +0800</pubDate>
+      <description>将std::resulitof&lt;F(Arg..)::type推导出的类型命名为functype</description>
+    </item>
+    <item>
+      <title>20260710总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-10-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-10-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 10 Jul 2026 08:00:00 +0800</pubDate>
+      <description>是一个将下面的循环代码独立成代码块，用于控制std::uniquelock的生命周期</description>
+    </item>
+    <item>
+      <title>20260709总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-09-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-09-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 09 Jul 2026 08:00:00 +0800</pubDate>
+      <description>Q1:为什么vcpkg对于g++的支持这么差！</description>
+    </item>
+    <item>
+      <title>20260708总结</title>
+      <link>https://jyoushitou.github.io/post-2026-07-08-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-08-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 08 Jul 2026 08:00:00 +0800</pubDate>
+      <description>Ubuntu/Debian:</description>
+    </item>
+    <item>
+      <title>202607文章总览</title>
+      <link>https://jyoushitou.github.io/post-2026-07-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-07-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 01 Jul 2026 08:00:00 +0800</pubDate>
+      <description>proto的配置环境和使用</description>
+    </item>
+    <item>
+      <title>20260513</title>
+      <link>https://jyoushitou.github.io/post-2026_05_13.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_05_13.html</guid>
+      <pubDate>Wed, 13 May 2026 08:00:00 +0800</pubDate>
+      <description>20260513 计算机组成原理与网络P2P笔记</description>
+    </item>
+    <item>
+      <title>20260509</title>
+      <link>https://jyoushitou.github.io/post-2026_05_09.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_05_09.html</guid>
+      <pubDate>Sat, 09 May 2026 08:00:00 +0800</pubDate>
+      <description>20260509 网络协议学习笔记</description>
+    </item>
+    <item>
+      <title>202605文章总结</title>
+      <link>https://jyoushitou.github.io/post-2026_05.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_05.html</guid>
+      <pubDate>Fri, 01 May 2026 08:00:00 +0800</pubDate>
+      <description>这是2026年5月份的文章总结</description>
+    </item>
+    <item>
+      <title>20260426总结</title>
+      <link>https://jyoushitou.github.io/post-2026-04-26.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04-26.html</guid>
+      <pubDate>Sun, 26 Apr 2026 08:00:00 +0800</pubDate>
+      <description>底层实体提供他们之间的通信的能力</description>
+    </item>
+    <item>
+      <title>20260420总结</title>
+      <link>https://jyoushitou.github.io/post-2026-04-20-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04-20-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 20 Apr 2026 08:00:00 +0800</pubDate>
+      <description>分组到达链路的速率超过了链路的输出能力</description>
+    </item>
+    <item>
+      <title>20260419总结</title>
+      <link>https://jyoushitou.github.io/post-2026-04-19-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04-19-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sun, 19 Apr 2026 08:00:00 +0800</pubDate>
+      <description>用电话线(带宽4kHz)连接到猫(调制解调器(modem))进行电话与互联网分离</description>
+    </item>
+    <item>
+      <title>20260418总结</title>
+      <link>https://jyoushitou.github.io/post-2026-04-18-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04-18-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 18 Apr 2026 08:00:00 +0800</pubDate>
+      <description>将网络资源分成片</description>
+    </item>
+    <item>
+      <title>20260406总结</title>
+      <link>https://jyoushitou.github.io/post-2026-04-06-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04-06-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 06 Apr 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.04.06 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260402总结</title>
+      <link>https://jyoushitou.github.io/post-2026-04-02-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04-02-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 02 Apr 2026 08:00:00 +0800</pubDate>
+      <description>类似vector</description>
+    </item>
+    <item>
+      <title>202604文章总览</title>
+      <link>https://jyoushitou.github.io/post-2026-04%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 01 Apr 2026 08:00:00 +0800</pubDate>
+      <description>编写了选牌和读取</description>
+    </item>
+    <item>
+      <title>20260401总结</title>
+      <link>https://jyoushitou.github.io/post-2026-04-01-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-04-01-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 01 Apr 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.04.01 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260331总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-31-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-31-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 31 Mar 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.03.31 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260330总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-30-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-30-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 30 Mar 2026 08:00:00 +0800</pubDate>
+      <description>当可以使用O(n²)可以使用dp</description>
+    </item>
+    <item>
+      <title>20260327总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-27-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-27-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 27 Mar 2026 08:00:00 +0800</pubDate>
+      <description>实现了以字符串的形式输入控制台</description>
+    </item>
+    <item>
+      <title>20260326总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-26-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-26-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 26 Mar 2026 08:00:00 +0800</pubDate>
+      <description>可以读取了player文件了</description>
+    </item>
+    <item>
+      <title>20260325总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-25-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-25-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 25 Mar 2026 08:00:00 +0800</pubDate>
+      <description>实现了地址调用函数在CardVS中的实现</description>
+    </item>
+    <item>
+      <title>20260324总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-24-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-24-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 24 Mar 2026 08:00:00 +0800</pubDate>
+      <description>这样就可以实现文件的不引用调用函数了</description>
+    </item>
+    <item>
+      <title>20260322总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-22-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-22-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sun, 22 Mar 2026 08:00:00 +0800</pubDate>
+      <description>只是进行工具帮助对象的构建</description>
+    </item>
+    <item>
+      <title>20260318总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-18-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-18-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Wed, 18 Mar 2026 08:00:00 +0800</pubDate>
+      <description>acm，大厂面试</description>
+    </item>
+    <item>
+      <title>20260317总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-17-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-17-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Tue, 17 Mar 2026 08:00:00 +0800</pubDate>
+      <description>一层一层向上传递</description>
+    </item>
+    <item>
+      <title>20260316总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-16-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-16-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 16 Mar 2026 08:00:00 +0800</pubDate>
+      <description>直接抛出，可以是任意的</description>
+    </item>
+    <item>
+      <title>20260315总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-15-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-15-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sun, 15 Mar 2026 08:00:00 +0800</pubDate>
+      <description>记录于 2026.03.15 的一篇日志。</description>
+    </item>
+    <item>
+      <title>20260314总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-14-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-14-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Sat, 14 Mar 2026 08:00:00 +0800</pubDate>
+      <description>1.返回错误码（最基础，C 风格）</description>
+    </item>
+    <item>
+      <title>20260313总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-13-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-13-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Fri, 13 Mar 2026 08:00:00 +0800</pubDate>
+      <description>一个或多个结点的有限集合</description>
+    </item>
+    <item>
+      <title>20260312总结</title>
+      <link>https://jyoushitou.github.io/post-2026-03-12-%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03-12-%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Thu, 12 Mar 2026 08:00:00 +0800</pubDate>
+      <description>20260312总结</description>
+    </item>
+    <item>
+      <title>20260311总结</title>
+      <link>https://jyoushitou.github.io/post-2026_03_11.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_03_11.html</guid>
+      <pubDate>Wed, 11 Mar 2026 08:00:00 +0800</pubDate>
+      <description>20260311总结</description>
+    </item>
+    <item>
+      <title>20260310</title>
+      <link>https://jyoushitou.github.io/post-2026_03_10.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026_03_10.html</guid>
+      <pubDate>Tue, 10 Mar 2026 08:00:00 +0800</pubDate>
+      <description>20260310总结</description>
+    </item>
+    <item>
+      <title>文章总览</title>
+      <link>https://jyoushitou.github.io/post-2026-03%E6%80%BB%E7%BB%93.html</link>
+      <guid isPermaLink="true">https://jyoushitou.github.io/post-2026-03%E6%80%BB%E7%BB%93.html</guid>
+      <pubDate>Mon, 09 Mar 2026 08:00:00 +0800</pubDate>
+      <description>第一次写有点紧张；就将这个仓库浅浅的记录一下我每天的学习。</description>
+    </item>
+  </channel>
+</rss>
